@@ -1,4 +1,4 @@
-﻿# GitHub 网络自检
+# GitHub 网络自检
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://github.com/neurotracee/github-netcheck/blob/main/LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/neurotracee/github-netcheck?label=latest)](https://github.com/neurotracee/github-netcheck/releases/latest)
@@ -651,6 +651,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ```
+
+## 仓库起点与发布时间的时区
+
+| 平台 | 创建时间（北京时间 UTC+8） |
+| --- | --- |
+| GitHub | 2026/11/14 18:44 |
+| Gitee | 2026/11/14 18:46 |
+
+首个版本 v1.0.0.0 发布在 2026/11/14 18:49。
+
+Release 里的发布时间一律按**北京时间（UTC+8）**写，不是 UTC：只发一版写到日，一天多版写到小时，同一小时连发两版写到分钟，早先查不到确切时刻的旧版只写日期。
 
 ## 文档
 
@@ -1341,6 +1352,17 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ```
+
+## Where this repository started, and which time zone release times use
+
+| Platform | Created (Beijing time, UTC+8) |
+| --- | --- |
+| GitHub | 2026/11/14 18:44 |
+| Gitee | 2026/11/14 18:46 |
+
+The first build, v1.0.0.0, shipped on 2026/11/14 18:49.
+
+Every publish time on the Releases page is **Beijing time (UTC+8)**, not UTC: a single release shows the date, several in one day show the hour, two in the same hour show the minute, and early builds whose exact time could not be recovered show the date only.
 
 ## Documentation
 
