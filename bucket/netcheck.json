@@ -1,25 +1,26 @@
 {
     "##": "手工维护：每次发版只改 version / url / hash。不依赖 releases/latest，按发布列表里的最大版本号取。",
-    "version": "1.1.7.8",
+    "version": "1.1.8.0",
     "description": "GitHub 网络自检：14 个点位逐条测通断，结果直接打在终端，可导出 HTML 报告",
     "homepage": "https://github.com/neurotracee/github-netcheck",
     "license": "Apache-2.0",
     "notes": [
         "netcheck      打开交互菜单（开始自检 / 设置 / 查更新 / 看日志）",
-        "netcheck-cli  直接跑一次完整自检，参数同 netcheck.ps1（-Quick、-OnlyGithub、-NoBrowser 等）",
+        "netcheck-cli  直接跑一次完整自检，后面可跟 netcheck.ps1 的参数（-Quick、-OnlyGithub、-NoBrowser 等）",
         "镜像仓库：https://gitee.com/bio234/github-netcheck"
     ],
-    "url": "https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.8/NetCheck-Windows.zip",
-    "hash": "8e57c9c7e172843f7afd27f4059311f95e3754544c216d04ad19926779cf77af",
+    "url": "https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip",
+    "hash": "5635e785f2d178593c8ab6e5d512e038469525b92f999eff5762c4c4445a3258",
     "extract_dir": "windows",
     "bin": [
         [
-            "NetCheckMenu.ps1",
+            "netcheck.exe",
             "netcheck"
         ],
         [
-            "netcheck.ps1",
-            "netcheck-cli"
+            "netcheck.exe",
+            "netcheck-cli",
+            "--cli"
         ]
     ]
 }
