@@ -137,6 +137,16 @@ Windows 端是一段 PowerShell 脚本，双击就跑，不安装任何东西；
 解压 Windows 包后双击 **一键网络自检.bat**；APK 直接安装（系统会提示「未知来源」，原因见下一节）。
 校验值（SHA-256）写在 [Release 说明](https://github.com/neurotracee/github-netcheck/releases/latest) 里，下载后可用 `certutil -hashfile <文件名> SHA256` 自己核一遍。
 
+### 用 Scoop 装（Windows，免解压）
+
+```powershell
+scoop bucket add netcheck https://github.com/neurotracee/github-netcheck
+scoop install netcheck
+```
+
+装完在终端敲 `netcheck` 打开交互菜单，敲 `netcheck-cli` 直接跑一次完整自检（参数与 `netcheck.ps1` 相同）。升级用 `scoop update netcheck`，卸载用 `scoop uninstall netcheck`。清单就在本仓库的 `bucket/netcheck.json`，不依赖任何第三方 bucket。
+
+
 > **Gitee 下载 APK 变成 .zip 后缀？不是文件坏了。** Gitee 的下载服务器按文件头识别类型，把 APK 判成了 `application/zip` 发给你，
 > 部分手机浏览器（例如 Edge 手机版）就顺手把文件名改成 `.zip`。把后缀改回 `.apk` 就能照常安装，文件内容一模一样。
 > 嫌麻烦就直接去 GitHub 下载页拿 APK（那边按 `application/vnd.android.package-archive` 发送，不会改后缀）。
@@ -841,6 +851,16 @@ four summary cards below it, then one card per endpoint — the vertical bar on 
 
 Unzip the Windows package and double-click **一键网络自检.bat**; install the APK directly (the system will warn about an “unknown source” — the reason is in the next section).
 SHA-256 checksums are in the [release notes](https://github.com/neurotracee/github-netcheck/releases/latest); after downloading you can verify them yourself with `certutil -hashfile <filename> SHA256`.
+
+### Install with Scoop (Windows, no unzipping)
+
+```powershell
+scoop bucket add netcheck https://github.com/neurotracee/github-netcheck
+scoop install netcheck
+```
+
+Then run `netcheck` for the interactive menu, or `netcheck-cli` to run one full check (same arguments as `netcheck.ps1`). Upgrade with `scoop update netcheck`, remove with `scoop uninstall netcheck`. The manifest lives in this repository at `bucket/netcheck.json`, not in a third-party bucket.
+
 
 > **Did your Gitee APK download arrive as .zip? The file is not corrupt.** Gitee's download server sniffs the file header and serves APKs as `application/zip`;
 > some mobile browsers (Edge mobile, for instance) then rename the file to `.zip`. Rename it back to `.apk` and it installs normally — the bytes are identical.
