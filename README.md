@@ -146,6 +146,8 @@ scoop install netcheck
 
 包里的 `netcheck.exe` 就是给包管理器用的入口，行为和 `一键网络自检.bat` 一样。装完在终端敲 `netcheck` 打开交互菜单，敲 `netcheck-cli` 直接跑一次完整自检（参数与 `netcheck.ps1` 相同）。升级用 `scoop update netcheck`，卸载用 `scoop uninstall netcheck`。清单就在本仓库的 `bucket/netcheck.json`，不依赖任何第三方 bucket。
 
+winget 走的是同一份 zip，清单放在 `packaging/winget/`，已经提交到 [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs)（PR #495864）；社区仓库合并后 `winget install neurotracee.NetCheck` 就能用，在合并之前请照上面的 zip 或 Scoop 装。
+
 
 > **Gitee 下载 APK 变成 .zip 后缀？不是文件坏了。** Gitee 的下载服务器按文件头识别类型，把 APK 判成了 `application/zip` 发给你，
 > 部分手机浏览器（例如 Edge 手机版）就顺手把文件名改成 `.zip`。把后缀改回 `.apk` 就能照常安装，文件内容一模一样。
@@ -860,6 +862,8 @@ scoop install netcheck
 ```
 
 The `netcheck.exe` in the package is the entry point the package managers call; it behaves exactly like `一键网络自检.bat`. Then run `netcheck` for the interactive menu, or `netcheck-cli` to run one full check (same arguments as `netcheck.ps1`). Upgrade with `scoop update netcheck`, remove with `scoop uninstall netcheck`. The manifest lives in this repository at `bucket/netcheck.json`, not in a third-party bucket.
+
+winget uses the same zip; its manifest sits in `packaging/winget/` and has been submitted to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) (PR #495864). Once that PR is merged, `winget install neurotracee.NetCheck` will work — until then, use the zip above or Scoop.
 
 
 > **Did your Gitee APK download arrive as .zip? The file is not corrupt.** Gitee's download server sniffs the file header and serves APKs as `application/zip`;
