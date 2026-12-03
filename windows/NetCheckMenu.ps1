@@ -7,7 +7,7 @@
 #
 #  所有测量仍由同目录 netcheck.ps1 完成，点菜单等价于以前输入那个数字。
 #
-#  版本：1.1.7.5
+#  版本：1.1.8.0
 #  协议：Apache License 2.0
 #  原项目地址：https://github.com/neurotracee/github-netcheck
 #  镜像（Gitee）：https://gitee.com/bio234/github-netcheck
@@ -181,7 +181,7 @@ function Draw {
     $lineNo = 0
 
     $title = T 'GitHub 网络自检' 'GitHub Network Check'
-    Write-Host ("  " + $title + "   v1.1.7.5") -ForegroundColor Cyan
+    Write-Host ("  " + $title + "   v1.1.8.0") -ForegroundColor Cyan
     $lineNo++
     Write-Host ("  作者：项目创作时为初中生；需求、判读规则与验收测试由本人完成") -ForegroundColor DarkGray
     $lineNo++
@@ -307,7 +307,7 @@ function Get-LineColor([string]$text) {
 
 function Invoke-Check($item) {
     Clear-Host
-    Write-Host ('  ' + (T '菜单 v1.1.7.5 · 完整自检' 'Menu v1.1.7.5 - full check')) -ForegroundColor Cyan
+    Write-Host ('  ' + (T '菜单 v1.1.8.0 · 完整自检' 'Menu v1.1.8.0 - full check')) -ForegroundColor Cyan
     Write-Host ''
     $script:BarRow = 1
     $script:BarOn = $true

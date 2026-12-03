@@ -6,12 +6,9 @@
     "apk": "https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk"
   },
   "windows": {
-    "version": "1.1.7.5",
+    "version": "1.1.8.0",
     "url": "https://github.com/neurotracee/github-netcheck/releases",
-    "apk": "https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.8/NetCheck-Windows.zip"
+    "apk": "https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip"
   },
-  "updated": "2026-11-25"
+  "updated": "2026-12-03"
 }
-
-
-

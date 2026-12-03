@@ -125,16 +125,16 @@ Windows 端是一段 PowerShell 脚本，双击就跑，不安装任何东西；
 
 ## 下载（先点这里）
 
-**当前版本：安卓 v1.1.7.4 ・ Windows v1.1.7.5**。Windows 这次把界面收干净了：窗口顶部只有一条 `█░` 进度条，原地刷新；每个站点先显示「正在测哪一个」，测完把结果补在同一行；跑完直接在终端给出分级汇总，报告只是按设置静默生成的一条路径。
+**当前版本：安卓 v1.1.7.4 ・ Windows v1.1.8.0**。Windows 这次把界面收干净了：窗口顶部只有一条 `█░` 进度条，原地刷新；每个站点先显示「正在测哪一个」，测完把结果补在同一行；跑完直接在终端给出分级汇总，报告只是按设置静默生成的一条路径。
 
 | 你要的 | GitHub | Gitee（国内镜像） |
 | --- | --- | --- |
 | 最新下载页 | https://github.com/neurotracee/github-netcheck/releases/latest | https://gitee.com/bio234/github-netcheck/releases/latest |
 | 安卓 APK | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk |
-| Windows 包（zip） | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.8/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.7.8/NetCheck-Windows.zip |
+| Windows 包（zip） | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip |
 | 仓库首页 | https://github.com/neurotracee/github-netcheck | https://gitee.com/bio234/github-netcheck |
 
-解压 Windows 包后双击 **一键网络自检.bat**；APK 直接安装（系统会提示「未知来源」，原因见下一节）。
+解压 Windows 包后双击 **一键网络自检.bat**（或 **netcheck.exe**，同一个入口）；APK 直接安装（系统会提示「未知来源」，原因见下一节）。
 校验值（SHA-256）写在 [Release 说明](https://github.com/neurotracee/github-netcheck/releases/latest) 里，下载后可用 `certutil -hashfile <文件名> SHA256` 自己核一遍。
 
 ### 用 Scoop 装（Windows，免解压）
@@ -144,7 +144,7 @@ scoop bucket add netcheck https://github.com/neurotracee/github-netcheck
 scoop install netcheck
 ```
 
-装完在终端敲 `netcheck` 打开交互菜单，敲 `netcheck-cli` 直接跑一次完整自检（参数与 `netcheck.ps1` 相同）。升级用 `scoop update netcheck`，卸载用 `scoop uninstall netcheck`。清单就在本仓库的 `bucket/netcheck.json`，不依赖任何第三方 bucket。
+包里的 `netcheck.exe` 就是给包管理器用的入口，行为和 `一键网络自检.bat` 一样。装完在终端敲 `netcheck` 打开交互菜单，敲 `netcheck-cli` 直接跑一次完整自检（参数与 `netcheck.ps1` 相同）。升级用 `scoop update netcheck`，卸载用 `scoop uninstall netcheck`。清单就在本仓库的 `bucket/netcheck.json`，不依赖任何第三方 bucket。
 
 
 > **Gitee 下载 APK 变成 .zip 后缀？不是文件坏了。** Gitee 的下载服务器按文件头识别类型，把 APK 判成了 `application/zip` 发给你，
@@ -157,8 +157,8 @@ Gitee 的附件总容量只有 1GB，装不下所有历史包，所以安装包�
 
 | 版本档位 | GitHub | Gitee（国内镜像） |
 | --- | --- | --- |
-| **最新版**（安卓 v1.1.7.4 的 APK、Windows v1.1.7.5 的 zip） | 保留附件 | **保留附件** |
-| **上一版**（v1.1.7.3 的安卓 APK、v1.1.7.0 的 Windows zip） | 保留附件 | 保留附件（方便覆盖升级过渡） |
+| **最新版**（安卓 v1.1.7.4 的 APK、Windows v1.1.8.0 的 zip） | 保留附件 | **保留附件** |
+| **上一版**（v1.1.7.4 的安卓 APK、v1.1.7.8 的 Windows zip） | 保留附件 | 保留附件（方便覆盖升级过渡） |
 | **更早的旧版本** | 保留全部附件 | **附件已撤下**，只留发布说明 |
 
 也就是说：**最新版和上一版的 Windows 包、安卓包在 Gitee 都能下**；只有更早的旧版本才需要到 GitHub 发布页找。
@@ -840,16 +840,16 @@ four summary cards below it, then one card per endpoint — the vertical bar on 
 
 ## Download (start here)
 
-**Current versions: Android v1.1.7.4 ・ Windows v1.1.7.5**. This Windows build tidies the run view: a single `█░` bar pinned under the title refreshes in place, each target shows what it is testing and then gets its result merged into that same line, and the graded summary lands in the terminal; the report is just a path printed at the end, generated silently per your settings.
+**Current versions: Android v1.1.7.4 ・ Windows v1.1.8.0**. This Windows build tidies the run view: a single `█░` bar pinned under the title refreshes in place, each target shows what it is testing and then gets its result merged into that same line, and the graded summary lands in the terminal; the report is just a path printed at the end, generated silently per your settings.
 
 | What you want | GitHub | Gitee (mainland mirror) |
 | --- | --- | --- |
 | Latest release page | https://github.com/neurotracee/github-netcheck/releases/latest | https://gitee.com/bio234/github-netcheck/releases/latest |
 | Android APK | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk |
-| Windows package (zip) | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.8/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.7.8/NetCheck-Windows.zip |
+| Windows package (zip) | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip |
 | Repository home | https://github.com/neurotracee/github-netcheck | https://gitee.com/bio234/github-netcheck |
 
-Unzip the Windows package and double-click **一键网络自检.bat**; install the APK directly (the system will warn about an “unknown source” — the reason is in the next section).
+Unzip the Windows package and double-click **一键网络自检.bat** (or **netcheck.exe** — same entry point); install the APK directly (the system will warn about an “unknown source” — the reason is in the next section).
 SHA-256 checksums are in the [release notes](https://github.com/neurotracee/github-netcheck/releases/latest); after downloading you can verify them yourself with `certutil -hashfile <filename> SHA256`.
 
 ### Install with Scoop (Windows, no unzipping)
@@ -859,7 +859,7 @@ scoop bucket add netcheck https://github.com/neurotracee/github-netcheck
 scoop install netcheck
 ```
 
-Then run `netcheck` for the interactive menu, or `netcheck-cli` to run one full check (same arguments as `netcheck.ps1`). Upgrade with `scoop update netcheck`, remove with `scoop uninstall netcheck`. The manifest lives in this repository at `bucket/netcheck.json`, not in a third-party bucket.
+The `netcheck.exe` in the package is the entry point the package managers call; it behaves exactly like `一键网络自检.bat`. Then run `netcheck` for the interactive menu, or `netcheck-cli` to run one full check (same arguments as `netcheck.ps1`). Upgrade with `scoop update netcheck`, remove with `scoop uninstall netcheck`. The manifest lives in this repository at `bucket/netcheck.json`, not in a third-party bucket.
 
 
 > **Did your Gitee APK download arrive as .zip? The file is not corrupt.** Gitee's download server sniffs the file header and serves APKs as `application/zip`;
@@ -872,8 +872,8 @@ Gitee's total attachment quota is only 1 GB, which cannot hold every historical 
 
 | Tier | GitHub | Gitee (mainland mirror) |
 | --- | --- | --- |
-| **Latest** (Android v1.1.7.4 APK, Windows v1.1.7.5 zip) | attachments kept | **attachments kept** |
-| **Previous** (Android v1.1.7.3 APK, Windows v1.1.7.0 zip) | attachments kept | attachments kept (for in-place upgrades in transition) |
+| **Latest** (Android v1.1.7.4 APK, Windows v1.1.8.0 zip) | attachments kept | **attachments kept** |
+| **Previous** (Android v1.1.7.4 APK, Windows v1.1.7.8 zip) | attachments kept | attachments kept (for in-place upgrades in transition) |
 | **Anything older** | every attachment kept | **attachments removed**, release notes only |
 
 In other words: **the latest and the previous Windows and Android packages can both be downloaded from Gitee**; only older versions have to be fetched from the GitHub release page.

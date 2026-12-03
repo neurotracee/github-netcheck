@@ -1,4 +1,27 @@
-﻿## 1.1.7.8 — 一条进度条钉在顶上，每个站点只占一行
+## 1.1.8.0 — 多了个 5.6 KB 的 netcheck.exe，为了能被包管理器装上
+
+只动 Windows：Windows 1.1.8.0，安卓仍是 1.1.7.4（APK 未变）。
+
+**新增：`netcheck.exe` 启动器**
+
+- 行为与 `一键网络自检.bat` 完全一致：不带参数开交互菜单，`--console` 也开菜单，其余参数（`-Quick`、`-About`、`-CheckUpdate`、`-NoBrowser` 等）原样转给 `netcheck.ps1`。
+- 它只做一件事：找到同目录的脚本，用 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File` 起子进程，退出码原样返回；不联网、不写注册表、不释放任何文件。
+- 源码 `windows/launcher/netcheck.cs`，用系统自带 `csc.exe` 编译，5,632 B。
+
+**为什么非加不可**
+
+- winget 的社区仓库只收 MSI / MSIX / APPX / EXE，明确不接受脚本安装器；我们的包一直是 zip 里放 ps1 和 bat，所以进不去。
+- 有了 exe，winget 可以走「zip + portable」：装完直接在命令行敲 `netcheck`。
+- scoop 的 `netcheck` 命令也改成走这个 exe，两个包管理器行为一致。
+
+**顺带**
+
+- 本仓库自带 Scoop bucket（`bucket/netcheck.json`），`scoop bucket add netcheck https://github.com/neurotracee/github-netcheck` 就能装，不用另开仓库。
+- 重新打包：`dist/NetCheck-Windows.zip` 六个条目，186,575 B。
+
+---
+
+## 1.1.7.8 — 一条进度条钉在顶上，每个站点只占一行
 
 只动 Windows：Windows 1.1.7.5，安卓仍是 1.1.7.4（APK 未变）。
 
