@@ -10,7 +10,7 @@
         "镜像仓库：https://gitee.com/bio234/github-netcheck"
     ],
     "url": "https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip",
-    "hash": "5635e785f2d178593c8ab6e5d512e038469525b92f999eff5762c4c4445a3258",
+    "hash": "c07e5f0a488a3eabb71e5286a8506a522c6b71668dbbcbd4f5acb3c5e31563da",
     "extract_dir": "windows",
     "bin": [
         [

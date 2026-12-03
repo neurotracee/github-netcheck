@@ -3,12 +3,16 @@
 // 行为与「一键网络自检.bat」一致：
 //   不带参数        -> 打开交互菜单（NetCheckMenu.ps1）
 //   --console       -> 同上（菜单）
+//   --cli           -> 跑一次完整自检，后面的参数继续透传
 //   其它参数        -> 全部转给 netcheck.ps1（如 -Quick、-About、-CheckUpdate、-NoBrowser）
 // 本程序只做一件事：找到同目录的脚本，用 powershell.exe 起子进程，退出码原样返回。
+// 注意：winget 的 portable 安装会在 WinGet\Links 里放一个符号链接指向本 exe，
+// 此时「exe 所在目录」是 Links 目录而不是真正的安装目录，所以下面会先把 exe 的真实路径解出来。
 
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 
 [assembly: System.Reflection.AssemblyTitle("NetCheck")]
@@ -21,9 +25,12 @@ using System.Text;
 
 internal static class Program
 {
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern uint GetFinalPathNameByHandle(IntPtr hFile, StringBuilder lpszFilePath, uint cchFilePath, uint dwFlags);
+
     private static int Main(string[] args)
     {
-        string dir = AppDomain.CurrentDomain.BaseDirectory;
+        string dir = RealDirectory(AppDomain.CurrentDomain.BaseDirectory, "netcheck.exe");
 
         string script = "netcheck.ps1";
         string forward = "";
@@ -78,6 +85,31 @@ internal static class Program
         {
             p.WaitForExit();
             return p.ExitCode;
+        }
+    }
+
+    // 把符号链接还原成真实目录；失败就退回传入的目录
+    private static string RealDirectory(string dir, string exeName)
+    {
+        try
+        {
+            string probe = Path.Combine(dir, exeName);
+            if (!File.Exists(probe)) return dir;
+            using (FileStream fs = new FileStream(probe, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            {
+                StringBuilder sb = new StringBuilder(1024);
+                uint n = GetFinalPathNameByHandle(fs.SafeFileHandle.DangerousGetHandle(), sb, (uint)sb.Capacity, 0);
+                if (n == 0 || n >= sb.Capacity) return dir;
+                string real = sb.ToString();
+                if (real.StartsWith(@"\\?\UNC\", StringComparison.Ordinal)) real = @"\\" + real.Substring(8);
+                else if (real.StartsWith(@"\\?\", StringComparison.Ordinal)) real = real.Substring(4);
+                string realDir = Path.GetDirectoryName(real);
+                return string.IsNullOrEmpty(realDir) ? dir : realDir;
+            }
+        }
+        catch
+        {
+            return dir;
         }
     }
 
