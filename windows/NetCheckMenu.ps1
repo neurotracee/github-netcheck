@@ -320,6 +320,17 @@ function Invoke-Check($item) {
     $mergedName = ''
 
     try {
+        $parts = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $NetCheck + '"'))
+        foreach ($a in $item.args) { $parts += $a }
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = 'powershell.exe'
+        $psi.Arguments = ($parts -join ' ')
+        $psi.UseShellExecute = $false
+        $psi.RedirectStandardOutput = $true
+        $psi.RedirectStandardError = $true
+        $psi.CreateNoWindow = $false
+        try { $psi.StandardOutputEncoding = [Console]::OutputEncoding } catch { }
+        try { $psi.StandardErrorEncoding = [Console]::OutputEncoding } catch { }
         $p = [System.Diagnostics.Process]::Start($psi)
         while ($true) {
             $line = $p.StandardOutput.ReadLine()
