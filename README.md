@@ -129,10 +129,12 @@ Windows 端是一段 PowerShell 脚本，双击就跑，不安装任何东西；
 
 | 你要的 | GitHub | Gitee（国内镜像） |
 | --- | --- | --- |
-| 最新下载页 | https://github.com/neurotracee/github-netcheck/releases/latest | https://gitee.com/bio234/github-netcheck/releases/latest |
-| 安卓 APK | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk |
-| Windows 包（zip） | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.1/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.8.1/NetCheck-Windows.zip |
+| 最新下载页 | https://github.com/neurotracee/github-netcheck/releases/latest | https://gitee.com/bio234/github-netcheck/releases |
+| 安卓 APK（在最新发布页里） | https://github.com/neurotracee/github-netcheck/releases/latest | https://gitee.com/bio234/github-netcheck/releases |
+| Windows 包（zip，始终最新版） | https://github.com/neurotracee/github-netcheck/releases/latest/download/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases |
 | 仓库首页 | https://github.com/neurotracee/github-netcheck | https://gitee.com/bio234/github-netcheck |
+
+> 表里的链接都指向「最新版」，不会因为发新版本而失效。GitHub 的 Windows 包是直链，点开就下载；APK 和 Gitee 那边请在上面的下载页里选对应文件（Gitee 不支持“最新版直链”这种写法）。
 
 解压 Windows 包后双击 **一键网络自检.bat**（或 **netcheck.exe**，同一个入口）；APK 直接安装（系统会提示「未知来源」，原因见下一节）。
 校验值（SHA-256）写在 [Release 说明](https://github.com/neurotracee/github-netcheck/releases/latest) 里，下载后可用 `certutil -hashfile <文件名> SHA256` 自己核一遍。
@@ -846,10 +848,12 @@ four summary cards below it, then one card per endpoint — the vertical bar on 
 
 | What you want | GitHub | Gitee (mainland mirror) |
 | --- | --- | --- |
-| Latest release page | https://github.com/neurotracee/github-netcheck/releases/latest | https://gitee.com/bio234/github-netcheck/releases/latest |
-| Android APK | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk |
-| Windows package (zip) | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.1/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.8.1/NetCheck-Windows.zip |
+| Latest release page | https://github.com/neurotracee/github-netcheck/releases/latest | https://gitee.com/bio234/github-netcheck/releases |
+| Android APK (inside the latest release) | https://github.com/neurotracee/github-netcheck/releases/latest | https://gitee.com/bio234/github-netcheck/releases |
+| Windows package (zip, always the latest) | https://github.com/neurotracee/github-netcheck/releases/latest/download/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases |
 | Repository home | https://github.com/neurotracee/github-netcheck | https://gitee.com/bio234/github-netcheck |
+
+> Every link above points at the latest release and stays valid across versions. The GitHub Windows package is a direct download; for the APK and for everything on Gitee, pick the file from the release page (Gitee has no “always latest file” URL).
 
 Unzip the Windows package and double-click **一键网络自检.bat** (or **netcheck.exe** — same entry point); install the APK directly (the system will warn about an “unknown source” — the reason is in the next section).
 SHA-256 checksums are in the [release notes](https://github.com/neurotracee/github-netcheck/releases/latest); after downloading you can verify them yourself with `certutil -hashfile <filename> SHA256`.
