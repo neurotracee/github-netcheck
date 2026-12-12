@@ -1,4 +1,4 @@
-// GitHub 网络自检 · Windows 启动器
+﻿// GitHub 网络自检 · Windows 启动器
 // 目的：给 winget / scoop 这类包管理器一个可执行入口（它们只认 exe，不认 ps1）。
 // 行为与「一键网络自检.bat」一致：
 //   不带参数        -> 打开交互菜单（NetCheckMenu.ps1）
@@ -18,9 +18,9 @@ using System.Text;
 [assembly: System.Reflection.AssemblyTitle("NetCheck")]
 [assembly: System.Reflection.AssemblyProduct("GitHub 网络自检")]
 [assembly: System.Reflection.AssemblyCompany("neurotracee")]
-[assembly: System.Reflection.AssemblyVersion("1.1.8.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.1.8.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.1.8.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.8.1")]
+[assembly: System.Reflection.AssemblyFileVersion("1.1.8.1")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.1.8.1")]
 [assembly: System.Reflection.AssemblyCopyright("Apache License 2.0")]
 
 internal static class Program

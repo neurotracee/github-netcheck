@@ -125,13 +125,13 @@ Windows 端是一段 PowerShell 脚本，双击就跑，不安装任何东西；
 
 ## 下载（先点这里）
 
-**当前版本：安卓 v1.1.7.4 ・ Windows v1.1.8.0**。Windows 这次把界面收干净了：窗口顶部只有一条 `█░` 进度条，原地刷新；每个站点先显示「正在测哪一个」，测完把结果补在同一行；跑完直接在终端给出分级汇总，报告只是按设置静默生成的一条路径。
+**当前版本：安卓 v1.1.7.4 ・ Windows v1.1.8.1**。这一版修掉一个会让菜单自检直接失败的坏点（从 1.1.7.5 起，菜单启动子进程的那段参数配置被误删，点「开始自检」会报 `startInfo` 为空）；界面维持原样：顶部一条 `█░` 进度条原地刷新，每个点位一行，测完把结果补在同一行。
 
 | 你要的 | GitHub | Gitee（国内镜像） |
 | --- | --- | --- |
 | 最新下载页 | https://github.com/neurotracee/github-netcheck/releases/latest | https://gitee.com/bio234/github-netcheck/releases/latest |
 | 安卓 APK | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk |
-| Windows 包（zip） | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip |
+| Windows 包（zip） | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.1/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.8.1/NetCheck-Windows.zip |
 | 仓库首页 | https://github.com/neurotracee/github-netcheck | https://gitee.com/bio234/github-netcheck |
 
 解压 Windows 包后双击 **一键网络自检.bat**（或 **netcheck.exe**，同一个入口）；APK 直接安装（系统会提示「未知来源」，原因见下一节）。
@@ -159,8 +159,8 @@ Gitee 的附件总容量只有 1GB，装不下所有历史包，所以安装包�
 
 | 版本档位 | GitHub | Gitee（国内镜像） |
 | --- | --- | --- |
-| **最新版**（安卓 v1.1.7.4 的 APK、Windows v1.1.8.0 的 zip） | 保留附件 | **保留附件** |
-| **上一版**（v1.1.7.4 的安卓 APK、v1.1.7.8 的 Windows zip） | 保留附件 | 保留附件（方便覆盖升级过渡） |
+| **最新版**（安卓 v1.1.7.4 的 APK、Windows v1.1.8.1 的 zip） | 保留附件 | **保留附件** |
+| **上一版**（v1.1.7.4 的安卓 APK、v1.1.8.0 的 Windows zip） | 保留附件 | 保留附件（方便覆盖升级过渡） |
 | **更早的旧版本** | 保留全部附件 | **附件已撤下**，只留发布说明 |
 
 也就是说：**最新版和上一版的 Windows 包、安卓包在 Gitee 都能下**；只有更早的旧版本才需要到 GitHub 发布页找。
@@ -842,13 +842,13 @@ four summary cards below it, then one card per endpoint — the vertical bar on 
 
 ## Download (start here)
 
-**Current versions: Android v1.1.7.4 ・ Windows v1.1.8.0**. This Windows build tidies the run view: a single `█░` bar pinned under the title refreshes in place, each target shows what it is testing and then gets its result merged into that same line, and the graded summary lands in the terminal; the report is just a path printed at the end, generated silently per your settings.
+**Current versions: Android v1.1.7.4 ・ Windows v1.1.8.1**. This build fixes a defect that made the menu's own check fail outright: since 1.1.7.5 the block that configured the child PowerShell process had been dropped, so "Run the full check" threw an empty `startInfo`. The run view is unchanged: one `█░` bar refreshing in place, one line per target with its result merged in.
 
 | What you want | GitHub | Gitee (mainland mirror) |
 | --- | --- | --- |
 | Latest release page | https://github.com/neurotracee/github-netcheck/releases/latest | https://gitee.com/bio234/github-netcheck/releases/latest |
 | Android APK | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.7.4/NetCheck-1.1.7.4.apk |
-| Windows package (zip) | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.8.0/NetCheck-Windows.zip |
+| Windows package (zip) | https://github.com/neurotracee/github-netcheck/releases/download/v1.1.8.1/NetCheck-Windows.zip | https://gitee.com/bio234/github-netcheck/releases/download/v1.1.8.1/NetCheck-Windows.zip |
 | Repository home | https://github.com/neurotracee/github-netcheck | https://gitee.com/bio234/github-netcheck |
 
 Unzip the Windows package and double-click **一键网络自检.bat** (or **netcheck.exe** — same entry point); install the APK directly (the system will warn about an “unknown source” — the reason is in the next section).
@@ -876,8 +876,8 @@ Gitee's total attachment quota is only 1 GB, which cannot hold every historical 
 
 | Tier | GitHub | Gitee (mainland mirror) |
 | --- | --- | --- |
-| **Latest** (Android v1.1.7.4 APK, Windows v1.1.8.0 zip) | attachments kept | **attachments kept** |
-| **Previous** (Android v1.1.7.4 APK, Windows v1.1.7.8 zip) | attachments kept | attachments kept (for in-place upgrades in transition) |
+| **Latest** (Android v1.1.7.4 APK, Windows v1.1.8.1 zip) | attachments kept | **attachments kept** |
+| **Previous** (Android v1.1.7.4 APK, Windows v1.1.8.0 zip) | attachments kept | attachments kept (for in-place upgrades in transition) |
 | **Anything older** | every attachment kept | **attachments removed**, release notes only |
 
 In other words: **the latest and the previous Windows and Android packages can both be downloaded from Gitee**; only older versions have to be fetched from the GitHub release page.
