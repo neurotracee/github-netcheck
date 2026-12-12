@@ -3,7 +3,7 @@
 这里的文件是提交给 [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) 的清单副本，
 路径要和仓库里完全一致：`manifests/n/neurotracee/NetCheck/<版本>/`。
 
-- 已提交：PR #495864（对应 issue #495862）
+- 已提交：PR #504261（对应 issue #495862；早先的 #495864 因分支改名被误关，已在那边留言指向新单）
 - 校验：`winget validate --manifest packaging\winget\manifests\n\neurotracee\NetCheck\<版本>`
 - 只在本机装一次试试（需要管理员开 `winget settings --enable LocalManifestFiles`）：
   `winget install -m packaging\winget\manifests\n\neurotracee\NetCheck\<版本>`
