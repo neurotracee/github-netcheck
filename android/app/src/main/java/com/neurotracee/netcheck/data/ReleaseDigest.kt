@@ -74,11 +74,11 @@ object ReleaseDigest {
 
     // ------------------------------------------------------------ 语言切分
 
-    /** 英文段的起点：第一个「不含汉字、且带 Release Notes」的一级标题 */
+    /** 英文段的起点：第一个「不含汉字、且带 Release Notes」的 1～3 级标题 */
     private fun splitLang(body: String): Pair<String, String> {
         val lines = body.replace("\r\n", "\n").replace("\r", "\n").split("\n")
         for ((i, ln) in lines.withIndex()) {
-            if (!ln.startsWith("# ")) continue
+            if (!Regex("""^#{1,3}\s+""").containsMatchIn(ln)) continue
             if (Regex("""[\u4e00-\u9fff]""").containsMatchIn(ln)) continue
             if (Regex("""release\s*notes?|what'?s\s*new""", RegexOption.IGNORE_CASE).containsMatchIn(ln)) {
                 return lines.subList(0, i).joinToString("\n") to lines.subList(i, lines.size).joinToString("\n")

@@ -42,8 +42,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -439,25 +442,41 @@ private fun IdleHero(
             .fillMaxSize()
             .padding(horizontal = 20.dp, vertical = 6.dp)
     ) {
-        // 顶部一行：标题 + 点位数胶囊 + 右上齿轮，不加边框，和下面的卡片留出呼吸感
+        // 顶部一行：标题 + 点位数胶囊 + 右上齿轮，不加边框，和下面的卡片留出呼吸感。
+        // 英文标题和胶囊都比中文长，标题必须可收缩，否则会把齿轮挤出屏幕
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                t("GitHub 网络自检", "GitHub Network Check"),
-                fontSize = 21.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = p.ink
-            )
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    t("GitHub 网络自检", "GitHub Network Check"),
+                    fontSize = 21.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = p.ink,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                Spacer(Modifier.width(8.dp))
+                Pill(p, t("$endpointCount 个点位", "$endpointCount endpoints"), false)
+            }
             Spacer(Modifier.width(8.dp))
-            Pill(p, t("$endpointCount 个点位", "$endpointCount endpoints"), false)
-            Spacer(Modifier.weight(1f))
             Box(
                 Modifier
-                    .size(36.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(p.card)
+                    .border(1.dp, p.line, RoundedCornerShape(12.dp))
                     .clickable { onSettings() },
                 contentAlignment = Alignment.Center
             ) {
-                Text("⚙", fontSize = 20.sp, color = p.sub)
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = t("设置", "Settings"),
+                    tint = p.ink,
+                    modifier = Modifier.size(20.dp)
+                )
             }
         }
         if (message != null) {
@@ -803,7 +822,12 @@ private fun Header(p: Palette, run: RunResult?, idleHint: String, onSettings: ()
                 .clickable { onSettings() },
             contentAlignment = Alignment.Center
         ) {
-            Text("⚙", fontSize = 18.sp, color = p.sub)
+            Icon(
+                imageVector = Icons.Default.Settings,
+                contentDescription = t("设置", "Settings"),
+                tint = p.ink,
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }

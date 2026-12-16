@@ -46,13 +46,13 @@ object UpdateChecker {
     private val GITEE = Channel(
         "Gitee",
         "https://gitee.com/bio234/github-netcheck/raw/main/version.json",
-        "https://gitee.com/api/v5/repos/bio234/github-netcheck/releases?per_page=20",
+        "https://gitee.com/api/v5/repos/bio234/github-netcheck/releases?per_page=100",
         "https://gitee.com/bio234/github-netcheck/releases/latest"
     )
     private val GITHUB = Channel(
         "GitHub",
         "https://raw.githubusercontent.com/neurotracee/github-netcheck/main/version.json",
-        "https://api.github.com/repos/neurotracee/github-netcheck/releases?per_page=20",
+        "https://api.github.com/repos/neurotracee/github-netcheck/releases?per_page=100",
         "https://github.com/neurotracee/github-netcheck/releases/latest"
     )
 
@@ -180,7 +180,22 @@ object UpdateChecker {
      * 也就不会误报更新——这正是之前单端发版误报的根因。
      */
     private fun fetchReleases(url: String, local: String, timeoutMs: Int, pageFallback: String): Releases {
-        val arr = JSONArray(get(url, timeoutMs))
+        // Gitee 的发布列表按「旧 → 新」返回，只拿第一页会把最新几版全漏掉；
+        // 这里每页 100 条并继续翻页，直到拿满不足 100 条为止（最多 5 页）。
+        val arr = JSONArray()
+        val sep = if (url.contains('?')) "&" else "?"
+        for (page in 1..5) {
+            val part = try {
+                JSONArray(get("$url${sep}page=$page", timeoutMs))
+            } catch (t: Throwable) {
+                if (page == 1) throw t
+                break
+            }
+            for (i in 0 until part.length()) {
+                part.optJSONObject(i)?.let { arr.put(it) }
+            }
+            if (part.length() < 100) break
+        }
         var bestVer = ""
         var bestApk = ""
         var bestBody = ""
@@ -196,6 +211,8 @@ object UpdateChecker {
             val body = rel.optString("body").orEmpty()
             val page = rel.optString("html_url").ifBlank { pageFallback }
                 .let { if (allowedDownload(it)) it else pageFallback }
+            val tagVer = versionFromName(rel.optString("tag_name"))
+                .ifBlank { rel.optString("tag_name").trim().removePrefix("v").removePrefix("V") }
 
             val assets = rel.optJSONArray("assets") ?: continue
             var apkForThis = ""
@@ -206,7 +223,7 @@ object UpdateChecker {
                 if (!name.lowercase().endsWith(".apk")) continue
                 val raw = asset.optString("browser_download_url").orEmpty()
                 val url2 = if (allowedDownload(raw)) raw else ""
-                val v = versionFromName(name).ifBlank { rel.optString("tag_name") }
+                val v = versionFromName(name).ifBlank { tagVer }
                 if (v.isBlank()) continue
                 apkForThis = url2.ifBlank { page }
                 verForThis = v
@@ -214,6 +231,9 @@ object UpdateChecker {
             }
             // 这一版没有给安卓发包 → 与本平台无关，跳过（不占用版本号、不进 pending）
             if (verForThis.isBlank()) continue
+            // Windows 专属版本会顺手挂上旧版 APK（如 v1.1.8.1 仍挂 NetCheck-1.1.7.4.apk）。
+            // 这类发布正文是 Windows 的更新说明，不能拿来覆盖同名安卓版本的说明。
+            if (tagVer.isNotBlank() && compareVer(tagVer, verForThis) > 0) continue
 
             bodies[verForThis] = body
             found[verForThis] = apkForThis to body
