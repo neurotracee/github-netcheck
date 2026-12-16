@@ -30,6 +30,14 @@ class Prefs(context: Context) {
         get() = sp.getInt(KEY_SOURCE, -1)
         set(v) = sp.edit().putInt(KEY_SOURCE, v).apply()
 
+    /**
+     * 更新弹窗里那条「开发者身份未验证」的安装说明是否不再显示。
+     * 只有用户自己点过「不再提醒」才置 true；置 true 之后任何版本的更新弹窗都不再出现这条提示。
+     */
+    var hideSideloadNotice: Boolean
+        get() = sp.getBoolean(KEY_HIDE_SIDELOAD, false)
+        set(v) = sp.edit().putBoolean(KEY_HIDE_SIDELOAD, v).apply()
+
     /** 报告保存目录（SAF 授权的目录 Uri，空表示未设置：导出时走系统分享面板） */
     var saveTreeUri: String?
         get() = sp.getString(KEY_SAVE_DIR, null)
@@ -40,6 +48,7 @@ class Prefs(context: Context) {
         private const val KEY_LANG = "lang_mode"
         private const val KEY_AUTO_UPDATE = "auto_update"
         private const val KEY_SOURCE = "update_source"
+        private const val KEY_HIDE_SIDELOAD = "hide_sideload_notice"
         private const val KEY_SAVE_DIR = "save_tree_uri"
     }
 }

@@ -44,6 +44,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.neurotracee.netcheck.BuildConfig
+import com.neurotracee.netcheck.data.Prefs
 import com.neurotracee.netcheck.data.UpdateApk
 import com.neurotracee.netcheck.data.UpdateChecker
 import kotlinx.coroutines.launch
@@ -302,6 +303,51 @@ internal fun copyLinkToClipboard(ctx: Context, url: String) {
 }
 
 /**
+ * 「开发者身份未验证」这条系统侧载提示的说明卡。
+ *
+ * 这条提示是手机厂商的侧载校验弹的，不是安装包坏了，但每次装都会再弹一次，
+ * 第一次遇到的人容易以为中了毒。所以放在更新弹窗里讲清楚，并给一个「不再提醒」：
+ * 点过之后写进本地设置，之后任何版本的更新弹窗都不再出现这条说明。
+ */
+@Composable
+private fun SideloadNoticeCard(accent: Color, onMute: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.04f),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+            Text(
+                t("装的时候提示「开发者身份未验证」？", "“Unknown developer” while installing?"),
+                fontSize = 12.sp,
+                lineHeight = 17.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(Modifier.height(3.dp))
+            Text(
+                t(
+                    "这不是安装包坏了：本应用的包由作者自己签名、没走应用商店审核，系统弹这一下只是在提醒「这个应用没在商店备案」。勾选「已知悉应用风险」，再点「仍然安装」就能装上，个别机型还要再输一次锁屏密码。国内 OPPO / vivo / 小米 / 荣耀从 2026 年 11 月起都加了这道侧载校验。",
+                    "The package is not broken: it is signed by the author and never went through an app store review, so the system warns that it is unlisted. Tick “I understand the risk”, then “Install anyway”; a few phones ask for the screen-lock password once more. OPPO, vivo, Xiaomi and HONOR in mainland China have all added this check since November 2026."
+                ),
+                fontSize = 11.sp,
+                lineHeight = 16.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = onMute) {
+                    Text(
+                        t("不再提醒", "Don't show again"),
+                        fontSize = 11.5.sp,
+                        color = accent
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
  * 发现新版本时的窗口。启动自动检查、设置手动检查共用这一个：
  * 正文说明 + 应用内下载安装块 + 浏览器 / 复制链接退路。
  */
@@ -315,6 +361,10 @@ internal fun UpdateDialog(
     val accent = MaterialTheme.colorScheme.primary
     val downloadUrl = info.apk.ifBlank { info.url }
     val zipHint = downloadUrl.contains("gitee.com")
+
+    val prefs = remember { Prefs(ctx) }
+    // 只有用户自己点过「不再提醒」才为 false，之后的每一次更新弹窗都不再出现这条提示
+    var showSideloadNotice by remember { mutableStateOf(!prefs.hideSideloadNotice) }
 
     Dialog(
         onDismissRequest = onClose,
@@ -355,12 +405,22 @@ internal fun UpdateDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(8.dp))
-                Text(
-                    t("安卓 16（含 OPPO / vivo / 小米 / 荣耀等机型的侧载校验）：安装时若提示「开发者身份未验证」，勾选「已知悉应用风险」再点「仍然安装」，个别机型还要输一次锁屏密码。",
-                        "Android may ask you to confirm installing from an unknown source: tick “I understand the risk”, then “Install anyway”."),
-                    fontSize = 11.sp, lineHeight = 16.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                if (showSideloadNotice) {
+                    SideloadNoticeCard(
+                        accent = accent,
+                        onMute = {
+                            prefs.hideSideloadNotice = true
+                            showSideloadNotice = false
+                            onToast(
+                                tr(
+                                    ctx,
+                                    "以后不再提示这条安装说明",
+                                    "This install note will not be shown again"
+                                )
+                            )
+                        }
+                    )
+                }
                 if (zipHint) {
                     Spacer(Modifier.height(6.dp))
                     Text(

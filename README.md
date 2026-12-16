@@ -125,7 +125,7 @@ Windows 端是一段 PowerShell 脚本，双击就跑，不安装任何东西；
 
 ## 下载（先点这里）
 
-**当前版本：安卓 v1.1.8.2 ・ Windows v1.1.8.1**。这一版安卓修掉两个界面小毛病：英文 / 深色模式下右上角设置齿轮对比度太低看不见，以及更新弹窗只显示固定话术、不显示该版本 Release 说明；「检查更新」也改为读取完整发布列表，不再漏掉新版本。
+**当前版本：安卓 v1.1.8.3 ・ Windows v1.1.8.1**。这一版安卓在「发现新版本」弹窗里补上了「开发者身份未验证」的安装说明（这是手机厂商的侧载校验，不是安装包坏了），并给这条说明加了「不再提醒」：不点就每次更新都提示，点过之后任何版本都不再出现。
 
 | 你要的 | GitHub | Gitee（国内镜像） |
 | --- | --- | --- |
@@ -161,8 +161,8 @@ Gitee 的附件总容量只有 1GB，装不下所有历史包，所以安装包�
 
 | 版本档位 | GitHub | Gitee（国内镜像） |
 | --- | --- | --- |
-| **最新版**（安卓 v1.1.8.2 的 APK、Windows v1.1.8.1 的 zip） | 保留附件 | **保留附件** |
-| **上一版**（v1.1.7.4 的安卓 APK、v1.1.8.0 的 Windows zip） | 保留附件 | 保留附件（方便覆盖升级过渡） |
+| **最新版**（安卓 v1.1.8.3 的 APK、Windows v1.1.8.1 的 zip） | 保留附件 | **保留附件** |
+| **上一版**（安卓 v1.1.8.2 的 APK、Windows v1.1.8.1 的 zip） | 保留附件 | 保留附件（方便覆盖升级过渡） |
 | **更早的旧版本** | 保留全部附件 | **附件已撤下**，只留发布说明 |
 
 也就是说：**最新版和上一版的 Windows 包、安卓包在 Gitee 都能下**；只有更早的旧版本才需要到 GitHub 发布页找。
@@ -844,7 +844,7 @@ four summary cards below it, then one card per endpoint — the vertical bar on 
 
 ## Download (start here)
 
-**Current versions: Android v1.1.8.2 ・ Windows v1.1.8.1**. This Android release fixes two UI issues: the Settings gear had too little contrast to see in English / dark mode, and the update dialog showed only boilerplate instead of that version's release notes. Update checking now reads the full release list instead of missing newer releases.
+**Current versions: Android v1.1.8.3 ・ Windows v1.1.8.1**. This Android release adds an “unknown developer” install note to the update dialog — that prompt is the phone maker's sideload check, not a broken package — together with a “Don't show again” option: leave it alone and the note appears on every update, dismiss it once and it never returns, in any later version.
 
 | What you want | GitHub | Gitee (mainland mirror) |
 | --- | --- | --- |
@@ -880,8 +880,8 @@ Gitee's total attachment quota is only 1 GB, which cannot hold every historical 
 
 | Tier | GitHub | Gitee (mainland mirror) |
 | --- | --- | --- |
-| **Latest** (Android v1.1.8.2 APK, Windows v1.1.8.1 zip) | attachments kept | **attachments kept** |
-| **Previous** (Android v1.1.7.4 APK, Windows v1.1.8.0 zip) | attachments kept | attachments kept (for in-place upgrades in transition) |
+| **Latest** (Android v1.1.8.3 APK, Windows v1.1.8.1 zip) | attachments kept | **attachments kept** |
+| **Previous** (Android v1.1.8.2 APK, Windows v1.1.8.1 zip) | attachments kept | attachments kept (for in-place upgrades in transition) |
 | **Anything older** | every attachment kept | **attachments removed**, release notes only |
 
 In other words: **the latest and the previous Windows and Android packages can both be downloaded from Gitee**; only older versions have to be fetched from the GitHub release page.
