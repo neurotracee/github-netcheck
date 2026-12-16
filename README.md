@@ -125,7 +125,7 @@ Windows 端是一段 PowerShell 脚本，双击就跑，不安装任何东西；
 
 ## 下载（先点这里）
 
-**当前版本：安卓 v1.1.7.4 ・ Windows v1.1.8.1**。这一版修掉一个会让菜单自检直接失败的坏点（从 1.1.7.5 起，菜单启动子进程的那段参数配置被误删，点「开始自检」会报 `startInfo` 为空）；界面维持原样：顶部一条 `█░` 进度条原地刷新，每个点位一行，测完把结果补在同一行。
+**当前版本：安卓 v1.1.8.2 ・ Windows v1.1.8.1**。这一版安卓修掉两个界面小毛病：英文 / 深色模式下右上角设置齿轮对比度太低看不见，以及更新弹窗只显示固定话术、不显示该版本 Release 说明；「检查更新」也改为读取完整发布列表，不再漏掉新版本。
 
 | 你要的 | GitHub | Gitee（国内镜像） |
 | --- | --- | --- |
@@ -161,7 +161,7 @@ Gitee 的附件总容量只有 1GB，装不下所有历史包，所以安装包�
 
 | 版本档位 | GitHub | Gitee（国内镜像） |
 | --- | --- | --- |
-| **最新版**（安卓 v1.1.7.4 的 APK、Windows v1.1.8.1 的 zip） | 保留附件 | **保留附件** |
+| **最新版**（安卓 v1.1.8.2 的 APK、Windows v1.1.8.1 的 zip） | 保留附件 | **保留附件** |
 | **上一版**（v1.1.7.4 的安卓 APK、v1.1.8.0 的 Windows zip） | 保留附件 | 保留附件（方便覆盖升级过渡） |
 | **更早的旧版本** | 保留全部附件 | **附件已撤下**，只留发布说明 |
 
@@ -844,7 +844,7 @@ four summary cards below it, then one card per endpoint — the vertical bar on 
 
 ## Download (start here)
 
-**Current versions: Android v1.1.7.4 ・ Windows v1.1.8.1**. This build fixes a defect that made the menu's own check fail outright: since 1.1.7.5 the block that configured the child PowerShell process had been dropped, so "Run the full check" threw an empty `startInfo`. The run view is unchanged: one `█░` bar refreshing in place, one line per target with its result merged in.
+**Current versions: Android v1.1.8.2 ・ Windows v1.1.8.1**. This Android release fixes two UI issues: the Settings gear had too little contrast to see in English / dark mode, and the update dialog showed only boilerplate instead of that version's release notes. Update checking now reads the full release list instead of missing newer releases.
 
 | What you want | GitHub | Gitee (mainland mirror) |
 | --- | --- | --- |
@@ -880,7 +880,7 @@ Gitee's total attachment quota is only 1 GB, which cannot hold every historical 
 
 | Tier | GitHub | Gitee (mainland mirror) |
 | --- | --- | --- |
-| **Latest** (Android v1.1.7.4 APK, Windows v1.1.8.1 zip) | attachments kept | **attachments kept** |
+| **Latest** (Android v1.1.8.2 APK, Windows v1.1.8.1 zip) | attachments kept | **attachments kept** |
 | **Previous** (Android v1.1.7.4 APK, Windows v1.1.8.0 zip) | attachments kept | attachments kept (for in-place upgrades in transition) |
 | **Anything older** | every attachment kept | **attachments removed**, release notes only |
 
