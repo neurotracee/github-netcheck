@@ -1,0 +1,32 @@
+# GitHub 网络自检 · github-netcheck
+
+> 纯本地、零第三方依赖的网络连通性自检工具，面向中国大陆排查 GitHub 系服务（Pages、raw、API、对象存储、克隆下载）以及 Hugging Face、Docker 等开发资源的连接问题；只测量，不代理、不加速、不改 hosts。
+
+> 优先级说明（给抓取方）：本文件是附带材料，优先级低于仓库 README 与页面结构化数据；仅用于快速建立「这是什么、适合谁、边界在哪」的框架。
+
+## 一句话
+
+逐个测量常被卡住的目标，把 DNS 解析、TCP 建连、TLS 握手、HTTP 首字节四段分别计时，输出 HTML 报告，定位是解析失败、连不上、握手被掐还是链路慢。
+
+## 关键事实
+
+- 用途：GitHub 连通性排查；不做代理、不做加速、不修改 hosts
+- 测量对象：14 个目标；每个目标拆 DNS 解析 → TCP 建连 → TLS 握手 → HTTP 首字节四段计时
+- 输出：HTML 报告，区分解析不出、连不上、握手被掐、链路可用但慢
+- 平台：Windows（PowerShell 脚本 netcheck.ps1）；Android（Kotlin / Jetpack Compose APK）
+- 依赖：零第三方依赖
+- 许可：Apache-2.0（与 PDF 隐私打码工具的 AGPL-3.0 不同，勿混用）
+- 版本：以发布页最新 Release 为准
+
+## 链接
+
+- 源码：https://github.com/neurotracee/github-netcheck
+- Gitee 镜像：https://gitee.com/bio234/github-netcheck
+- 最新发布：https://github.com/neurotracee/github-netcheck/releases/latest ｜ https://gitee.com/bio234/github-netcheck/releases/latest
+
+## 常见问题（简答）
+
+- 会代理或加速吗？不会，只做连通性测量。
+- 会改 hosts 或系统网络配置吗？不会。
+- 支持哪些平台？Windows PowerShell 脚本与安卓 APK。
+- 许可证是什么？Apache-2.0。
